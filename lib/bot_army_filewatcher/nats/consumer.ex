@@ -36,7 +36,20 @@ defmodule BotArmyFileWatcher.NATS.Consumer do
       subject: "context.state.query",
       type: :request_reply,
       description: "Request/reply for filewatcher context queries"
-    }
+    },
+    %{
+      subject: "context.signal.filewatcher",
+      type: :publish,
+      description: "Filewatcher context signal"
+    },
+    %{subject: "events.filewatcher.git_status", type: :publish, description: "Git status event"},
+    %{
+      subject: "events.filewatcher.dirty_repo_warning",
+      type: :publish,
+      description: "Dirty repo warning event"
+    },
+    %{subject: "system.health", type: :publish, description: "System health signal"},
+    %{subject: "bot.filewatcher.pulse", type: :publish, description: "Filewatcher pulse signal"}
   ]
 
   def start_link(opts) do
